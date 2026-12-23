@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>⚡ Live Quiz Game</h1>
+        <p>Challenge your knowledge in real time!</p>
+
+        <!-- Join Quiz -->
+        <div class="card" id="joinSection">
+            <h2>Join a Quiz</h2>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="30"
+            >
+
+            <input
+                type="text"
+                id="roomCode"
+                placeholder="Enter room code"
+            >
+
+            <button id="joinBtn">Join Game</button>
+        </div>
+
+        <!-- Host Quiz -->
+        <div class="card" id="hostSection">
+            <h2>Host a Quiz</h2>
+            <button id="hostBtn">Create Quiz Room</button>
+        </div>
+
+        <!-- Host Dashboard -->
+        <div class="card" id="dashboard" style="display: none;">
+
+            <h2>Quiz Room Dashboard</h2>
+
+            <p>Room Code:</p>
+            <h1 id="displayRoomCode">------</h1>
+
+            <p>Players Connected: <span id="playerCount">0</span></p>
+
+            <h3>Player List</h3>
+
+            <ul id="playerList">
+                <li>Waiting for players...</li>
+            </ul>
+
+            <button id="startBtn" disabled>Start Quiz</button>
+
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="card" id="quizScreen" style="display: none;">
+
+            <p id="questionProgress">Question 1 of 3</p>
+
+            <div id="timerContainer">
+                <span>Time remaining</span>
+                <h2 id="timer">15</h2>
+            </div>
+
+            <h2 id="questionText">Question will appear here</h2>
+
+            <div id="answerOptions"></div>
+
+            <p id="quizStatus">Waiting for question...</p>
+
+        </div>
+
+        <!-- Results -->
+        <div class="card" id="resultsScreen" style="display: none;">
+
+            <h2>Question Results</h2>
+
+            <p>Correct Answer:</p>
+            <h3 id="correctAnswer"></h3>
+
+            <h3>Leaderboard</h3>
+            <ol id="leaderboard"></ol>
+
+        </div>
+
+        <!-- Final Results -->
+        <div class="card" id="gameOverScreen" style="display: none;">
+
+            <h2>🏆 Quiz Completed!</h2>
+
+            <h3>Final Leaderboard</h3>
+            <ol id="finalLeaderboard"></ol>
+
+        </div>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+
+</body>
+</html>
